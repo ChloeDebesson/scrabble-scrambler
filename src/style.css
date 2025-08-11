@@ -1,0 +1,215 @@
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f0f0f0;
+	margin: 0;
+	padding: 20px;
+}
+
+/* Dashboard styles */
+.dashboard {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	& button {
+		margin: 10px;
+		padding: 10px 20px;
+		font-size: 1rem;
+		background-color: #4CAF50;
+		color: white;
+		border: none;
+		border-radius: 5px;
+		cursor: pointer;
+		transition: background-color 0.2s;
+	}
+
+	& button:hover {
+		background-color: #45a049;
+	}
+}
+
+/* Easel styles */
+.easel {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	height: 50px;
+	border: 2px dashed #ccc;
+	background-color: white;
+	padding: 10px;
+	margin-bottom: 20px;
+}
+
+.letter {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: black;
+	background-color: wheat;
+	margin-bottom: 0.5rem;
+	border: 1px solid lightgoldenrodyellow;
+	width: 50px;
+	height: 50px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Submit form styles */
+.submit-form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: black;
+
+	& input {
+		margin: 10px;
+		padding: 10px;
+		font-size: 1rem;
+		border: 1px solid #ccc;
+		border-radius: 5px;
+		width: 200px;
+		background-color: white;
+		color: black;
+	}
+
+	& input:disabled {
+		background-color: #f0f0f0;
+		color: #999;
+		cursor: not-allowed;
+	}
+
+	& label {
+		margin-bottom: 5px;
+		font-weight: bold;
+	}
+
+	& button {
+		margin-top: 10px;
+		background-color: #007BFF;
+		color: white;
+		border: none;
+		border-radius: 5px;
+		cursor: pointer;
+		padding: 10px 20px;
+		font-weight: bold;
+		transition: background-color 0.2s ease;
+	}
+
+	& button:hover:not(:disabled):not(.button-disabled) {
+		background-color: #0056b3;
+	}
+
+	& button:disabled, & button.button-disabled {
+		background-color: #cccccc;
+		color: #666666;
+		cursor: not-allowed;
+		opacity: 0.7;
+	}
+}
+
+/* Answer validation styles */
+.correct {
+	color: green !important;
+	font-weight: bold;
+}
+
+.incorrect {
+	color: red !important;
+	font-weight: bold;
+}
+
+/* Remove answer button styles */
+.submit-form .answers-column li {
+	position: relative;
+	padding-right: 25px;
+}
+
+.remove-answer {
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	color: red;
+	font-size: 1.2rem;
+	font-weight: bold;
+	cursor: pointer;
+	width: 20px;
+	height: 20px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 50%;
+}
+
+.remove-answer:hover {
+	background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* Answers container styles */
+.answers-container {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	max-width: 800px;
+	margin: 15px 0;
+}
+
+.answers-column {
+	flex: 1;
+	padding: 0 15px;
+}
+
+.missed-words {
+	margin-left: 20px;
+	border-left: 1px solid #ccc;
+}
+
+.missed-words ul {
+	padding-left: 20px;
+}
+
+.missed-words li {
+	margin-bottom: 5px;
+}
+
+/* Empty answers message */
+.no-answers-message {
+	color: #888;
+	font-size: 0.95rem;
+	margin-left: 20px;
+}
+
+/* Results message styles */
+.result-message {
+	margin: 15px 0;
+	padding: 10px 15px;
+	border-radius: 5px;
+	text-align: center;
+	width: 100%;
+	max-width: 800px;
+	animation: fadeIn 0.5s ease-in-out;
+}
+
+.result-message.success {
+	background-color: #d4edda;
+	color: #155724;
+	border: 1px solid #c3e6cb;
+}
+
+.result-message.partial {
+	background-color: #fff3cd;
+	color: #856404;
+	border: 1px solid #ffeeba;
+}
+
+.result-message.mixed {
+	background-color: #f8d7da;
+	color: #721c24;
+	border: 1px solid #f5c6cb;
+}
+
+/* Animations */
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(-10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
